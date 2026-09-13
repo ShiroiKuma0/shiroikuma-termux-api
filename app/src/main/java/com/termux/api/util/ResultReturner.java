@@ -17,6 +17,7 @@ import android.util.JsonWriter;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.termux.api.shiroikuma.ShiroikumaConstants;
 import com.termux.shared.android.PackageUtils;
 import com.termux.shared.data.IntentUtils;
 import com.termux.shared.errors.Error;
@@ -404,7 +405,7 @@ public abstract class ResultReturner {
                 if (sendNotification) {
                     // Only add header to notification text.
                     TermuxPluginUtils.sendPluginCommandErrorNotification(ResultReturner.context, LOG_TAG,
-                        TermuxConstants.TERMUX_API_APP_NAME + " Error", header,
+                        ShiroikumaConstants.APP_NAME + " Error", header,
                         MarkdownUtils.getMarkdownCodeForString(Logger.getMessageAndStackTraceString(message, t), true),
                         false, false, true);
                 }

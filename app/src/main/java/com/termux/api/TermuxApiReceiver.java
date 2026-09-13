@@ -46,11 +46,11 @@ import com.termux.api.apis.VolumeAPI;
 import com.termux.api.apis.WallpaperAPI;
 import com.termux.api.apis.WifiAPI;
 import com.termux.api.activities.TermuxApiPermissionActivity;
+import com.termux.api.shiroikuma.ShiroikumaConstants;
 import com.termux.api.util.ResultReturner;
 import com.termux.shared.data.IntentUtils;
 import com.termux.shared.logger.Logger;
 import com.termux.shared.markdown.MarkdownUtils;
-import com.termux.shared.termux.TermuxConstants;
 import com.termux.shared.termux.plugins.TermuxPluginUtils;
 
 public class TermuxApiReceiver extends BroadcastReceiver {
@@ -77,7 +77,7 @@ public class TermuxApiReceiver extends BroadcastReceiver {
 
             // Only add header to notification text.
             TermuxPluginUtils.sendPluginCommandErrorNotification(context, LOG_TAG,
-                TermuxConstants.TERMUX_API_APP_NAME + " Error", header,
+                ShiroikumaConstants.APP_NAME + " Error", header,
                 MarkdownUtils.getMarkdownCodeForString(Logger.getMessageAndStackTraceString(message, t), true),
                 false, false, true);
 
@@ -102,7 +102,7 @@ public class TermuxApiReceiver extends BroadcastReceiver {
             case "Brightness":
                 if (!Settings.System.canWrite(context)) {
                     TermuxApiPermissionActivity.checkAndRequestPermissions(context, intent, Manifest.permission.WRITE_SETTINGS);
-                    Toast.makeText(context, "Please enable permission for Termux:API", Toast.LENGTH_LONG).show();
+                    Toast.makeText(context, "Please enable permission for " + ShiroikumaConstants.APP_NAME, Toast.LENGTH_LONG).show();
 
                     // user must enable WRITE_SETTINGS permission this special way
                     Intent settingsIntent = new Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS);
@@ -181,7 +181,7 @@ public class TermuxApiReceiver extends BroadcastReceiver {
                 String flat = Settings.Secure.getString(context.getContentResolver(), "enabled_notification_listeners");
                 final boolean NotificationServiceEnabled = flat != null && flat.contains(cn.flattenToString());
                 if (!NotificationServiceEnabled) {
-                    Toast.makeText(context,"Please give Termux:API Notification Access", Toast.LENGTH_LONG).show();
+                    Toast.makeText(context,"Please give " + ShiroikumaConstants.APP_NAME + " Notification Access", Toast.LENGTH_LONG).show();
                     context.startActivity(new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
                 } else {
                     NotificationListAPI.onReceive(this, context, intent);
