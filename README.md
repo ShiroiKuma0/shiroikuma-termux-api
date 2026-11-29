@@ -10,7 +10,7 @@ A fork of [Termux:API](https://github.com/termux/termux-api) with **major additi
 
 Installs **over** the stock Termux:API (app id `com.termux.api` kept, so the `termux-api` CLI package and the rest of the Termux package ecosystem keep working); the whole family — 白い熊 Termux, Termux API, Termux X11, Termux GUI and 白い熊 GNU Emacs — shares Android UID `com.termux` and is signed with one key, so every member must come from these forks.
 
-**📥 Latest release: [`0.53.0+2026-09-06.10-33.g44dff893+003`](https://github.com/ShiroiKuma0/shiroikuma-termux-api/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-termux-api/releases)
+**📥 Latest release: [`0.53.0+2026-09-17.02-16.gfc26ce17+005`](https://github.com/ShiroiKuma0/shiroikuma-termux-api/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-termux-api/releases)
 
 </div>
 

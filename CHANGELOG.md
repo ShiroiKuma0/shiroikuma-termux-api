@@ -8,6 +8,69 @@ release lists everything; later sections are per-release deltas, each with an �
 part distilled from the upstream commits the base moved over. Should upstream ever add a
 `CHANGELOG.md`, the fork's sections stay strictly above their content.
 
+## 白い熊 Termux API 0.53.0+2026-09-17.02-16.gfc26ce17+005 — 2026-11-29
+
+**Upstream base:** [`termux/termux-api`](https://github.com/termux/termux-api) branch `master` at
+[`fc26ce17`](https://github.com/termux/termux-api/commit/fc26ce1) (2026-09-17 02:16 UTC), i.e.
+upstream `0.53.0` (versionCode 1002) plus every `master` commit up to that one. Fork versionCode
+`10020005`. The previous release was `0.53.0+2026-09-06.10-33.g44dff893+003`; build `+004` was not
+published, so its change is listed here.
+
+### Our changes since `+003`
+
+- **The fork now builds against its own `termux-shared`** (since build `+004`):
+  `com.termux:termux-shared:0.118.0-sk1` from `mavenLocal()`, published by the sister repo
+  [`shiroikuma-termux`](https://github.com/ShiroiKuma0/shiroikuma-termux)
+  (`SHIROIKUMA_TERMUX_SHARED_VERSION` in `gradle.properties`). Upstream's JitPack coordinate stays
+  in `app/build.gradle` untouched and is excluded in `app/shiroikuma.gradle`.
+  - Everything the library renders now carries 白い熊's names and links: the "Where To Report An
+    Issue" section appended to plugin error reports points at the ShiroiKuma0 forks instead of
+    upstream's issue trackers, and `TermuxConstants.TERMUX_API_APP_NAME` reads `白い熊 Termux API`.
+  - No network is needed for the dependency any more; a fresh machine publishes the library once
+    from `shiroikuma-termux` before `buildFork`.
+- **Rebased onto the six new upstream commits** (below). Upstream rewrote the two error-notification
+  calls the fork retitles (`TermuxApiReceiver`, `ResultReturner`); both now use upstream's new,
+  more detailed report and keep the `白い熊 Termux API Error` title from `ShiroikumaConstants.APP_NAME`.
+  The new "Allow all the time" location message takes the app name from our `termux-shared`, so it
+  reads `白い熊 Termux API` without a patch.
+- `BUILD_NUMBER` kept counting across the sync (upstream's `versionCode` did not move), so this
+  build upgrades `+003` / `+004` in place.
+
+### Upstream since `44dff893`
+
+Six commits, 2026-09-16 – 2026-09-17; no release tag, no dependency or build changes, no new
+permissions.
+
+- **`termux-location` reworked (breaking for `-r updates`)** — location requests are now handled by
+  a new `LocationAPI$LocationService`, which waits for the fix with a `CountDownLatch` instead of
+  `Thread.sleep()`.
+  - `termux-location -r updates` works at last: it returns **one JSON array** with a dict per fix,
+    collected for 30 seconds at a minimum interval of 5 seconds. Before, it tried to write several
+    top-level dicts and died with `IllegalStateException: JSON must have only one top-level value`.
+    Scripts that parse `updates` output must expect an array.
+  - The minimum distance between updates is 1 m instead of 50 m.
+  - Location listeners are unregistered after both `updates` and `once`, which ends the
+    “sending message to a Handler on a dead thread” exception.
+  - Several `termux-location` commands can run at the same time.
+- **Background location on Android 11 and later** — when the location permission is not set to
+  “Allow all the time”, `termux-location` now answers with an error that says so and names where
+  to grant it, instead of silently returning nothing while Termux is in the background.
+- **No more spurious `Connection refused` error notification** — when the `termux-api` client
+  process has already exited (or was killed) before the result could be sent back, the failure is
+  expected and no notification is shown. The client now passes its pid, uid and start time, and the
+  app checks whether that process is still alive (`ResultReturner.isApiServerAlive()`, new
+  `util/ProcessUtils.java`); only a refusal by a live client is reported. Needs the `termux-api`
+  package 0.60.0 or newer in the prefix for the full effect.
+- **More informative error reports** — errors from `TermuxApiReceiver` and `ResultReturner` name
+  the API method and the calling API server (pid, uid, start time, socket type) and include the
+  intent with its extras; the notification text carries only the header line.
+- **A repeated `ResultReturner.returnData()` call** by one API command now throws a dedicated
+  exception and shows a notification instead of failing obscurely.
+- Internal: the check that a socket address is a filesystem path inside the Termux app data
+  directory moved to `ResultReturner.isPathInTermuxAppDataDirectory()`; the new intent extra
+  constants got their missing `_EXTRA` suffix.
+- Manifest: one new non-exported `<service>` for `LocationAPI$LocationService`.
+
 ## 白い熊 Termux API 0.53.0+2026-09-06.10-33.g44dff893+003 — 2026-09-13
 
 **Upstream base:** [`termux/termux-api`](https://github.com/termux/termux-api) branch `master` at
