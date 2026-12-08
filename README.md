@@ -10,7 +10,7 @@ A fork of [Termux:API](https://github.com/termux/termux-api) with **major additi
 
 Installs **over** the stock Termux:API (app id `com.termux.api` kept, so the `termux-api` CLI package and the rest of the Termux package ecosystem keep working); the whole family — 白い熊 Termux, Termux API, Termux X11, Termux GUI and 白い熊 GNU Emacs — shares Android UID `com.termux` and is signed with one key, so every member must come from these forks.
 
-**📥 Latest release: [`0.54.1+2026-12-07.06-52.g7d907a41+006`](https://github.com/ShiroiKuma0/shiroikuma-termux-api/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-termux-api/releases)
+**📥 Latest release: [`0.54.1+2026-12-07.06-52.g7d907a41+007`](https://github.com/ShiroiKuma0/shiroikuma-termux-api/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-termux-api/releases)
 
 </div>
 
@@ -29,7 +29,7 @@ never have to learn a second layout.
 
 ## 📦 Export / Import — the app's settings as one ZIP
 
-Pick an export directory once (any folder, through the system picker), then **Export** writes
+Pick an export directory once (any directory, through the system picker), then **Export** writes
 `shiroikuma-termux-api_<yyyy-MM-dd_HH-mm-ss>.zip` there — the app's preferences, type-tagged, in one
 archive that reads and sorts uniformly beside every sister app's backups. **Import** restores just
 the categories the archive holds and offers to restart the app on the spot. The page shows the
@@ -71,8 +71,9 @@ demands: install the sister forks from their own release pages, never a mix of s
 
 The version pins the upstream commit each release is built on:
 `<upstream version>+<upstream base date>.<HH-MM>.g<sha8>+<NNN>` — the fork tracks upstream's
-`master` tip, not its rare release tags, and `versionCode` is upstream's code × 10000 + the build
-counter, so a rebase is never a downgrade.
+`master` tip, not its rare release tags. The build counter `+NNN` starts again at `+000` on every
+new base; `versionCode` is a plain number of its own that rises with every build and is never reset,
+so a rebase is never a downgrade.
 
 ---
 
@@ -115,7 +116,7 @@ export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
 export ANDROID_HOME="$HOME/android-sdk"
 
 # The fork build: signed release APK → ~/tmp/shiroikuma-termux-api_<versionName>_universal.apk,
-# then BUILD_NUMBER in gradle.properties is bumped for the next build.
+# then BUILD_NUMBER and FORK_VERSION_CODE in gradle.properties are raised for the next build.
 ./gradlew buildFork --console=plain < /dev/null
 
 # Toolchain check only (no copy, no bump):

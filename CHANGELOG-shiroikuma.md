@@ -8,9 +8,18 @@ our changes and `### Upstream Termux:API <commit range>` with what upstream brou
 previous release. Only the first release lists everything; later sections are deltas. Between
 releases the top section is `## Unreleased`.
 
-## Unreleased
+## 0.54.1+2026-12-07.06-52.g7d907a41+007 — 2026-12-08
+
+**Upstream base:** [`termux/termux-api`](https://github.com/termux/termux-api) branch `master` at
+[`7d907a41`](https://github.com/termux/termux-api/commit/7d907a4) (2026-12-07 06:52 UTC), i.e.
+upstream release `v0.54.1` (versionCode 1004) exactly — unchanged since the previous release.
+Fork versionCode `10040007`. The previous release was `0.54.1+2026-12-07.06-52.g7d907a41+006`.
 
 ### 白い熊 Termux API
+
+No change to the app itself — the UI page, Export / Import, the automation contract, the icon and
+the `termux-shared` dependency (`0.118.0-sk1`) are as in `+006`. This release changes how the fork
+is versioned and kept:
 
 - **The versionCode is a plain number of its own**: `FORK_VERSION_CODE` in `gradle.properties`,
   raised by one with every build and never reset (it starts at `10040007`, one above the last
@@ -18,10 +27,15 @@ releases the top section is `## Unreleased`.
   `LAST_BUILT_VERSION_CODE` floor is gone with it.
 - **The build counter `+NNN` restarts at `+000` on every new upstream base** (pin); before, it
   never restarted.
+- The README describes the new version code and counter.
 - This changelog moved from `CHANGELOG.md` to `CHANGELOG-shiroikuma.md`, its sections in the form
   `## <version> — <date>` / `### 白い熊 Termux API` / `### Upstream Termux:API …`.
 - The repository's local Claude Code skills (`build-apk`, `upstream-new-version`) are gone; sync,
   commit and release follow the global fork skills.
+
+### Upstream Termux:API `7d907a41`..`7d907a41`
+
+No upstream change: the base is the same commit as in `+006`.
 
 ## 0.54.1+2026-12-07.06-52.g7d907a41+006 — 2026-12-08
 
