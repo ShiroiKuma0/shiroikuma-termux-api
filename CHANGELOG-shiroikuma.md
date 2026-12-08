@@ -1,21 +1,36 @@
-# Changelog
+# Changelog — 白い熊 Termux API
 
 This file carries the history of **白い熊 Termux API**, 白い熊's fork of
-[Termux:API](https://github.com/termux/termux-api). Upstream ships no `CHANGELOG.md` (its history
-is its GitHub release notes), so this file is the fork's alone: newest release first, each section
-naming the upstream base it is built on and then everything built on top of stock. Only the first
-release lists everything; later sections are per-release deltas, each with an “Upstream since …”
-part distilled from the upstream commits the base moved over. Should upstream ever add a
-`CHANGELOG.md`, the fork's sections stay strictly above their content.
+[Termux:API](https://github.com/termux/termux-api). Upstream ships no changelog file (its history
+is its GitHub release notes), so this file is the fork's alone. Newest release first; each section
+`## <version> — <date>` names the upstream base it is built on, then `### 白い熊 Termux API` with
+our changes and `### Upstream Termux:API <commit range>` with what upstream brought since the
+previous release. Only the first release lists everything; later sections are deltas. Between
+releases the top section is `## Unreleased`.
 
-## 白い熊 Termux API 0.54.1+2026-12-07.06-52.g7d907a41+006 — 2026-12-08
+## Unreleased
+
+### 白い熊 Termux API
+
+- **The versionCode is a plain number of its own**: `FORK_VERSION_CODE` in `gradle.properties`,
+  raised by one with every build and never reset (it starts at `10040007`, one above the last
+  computed code). It is no longer computed as upstream's code × 10000 + the build counter, and the
+  `LAST_BUILT_VERSION_CODE` floor is gone with it.
+- **The build counter `+NNN` restarts at `+000` on every new upstream base** (pin); before, it
+  never restarted.
+- This changelog moved from `CHANGELOG.md` to `CHANGELOG-shiroikuma.md`, its sections in the form
+  `## <version> — <date>` / `### 白い熊 Termux API` / `### Upstream Termux:API …`.
+- The repository's local Claude Code skills (`build-apk`, `upstream-new-version`) are gone; sync,
+  commit and release follow the global fork skills.
+
+## 0.54.1+2026-12-07.06-52.g7d907a41+006 — 2026-12-08
 
 **Upstream base:** [`termux/termux-api`](https://github.com/termux/termux-api) branch `master` at
 [`7d907a41`](https://github.com/termux/termux-api/commit/7d907a4) (2026-12-07 06:52 UTC), i.e.
 upstream release `v0.54.1` (versionCode 1004) exactly. Fork versionCode `10040006`. The previous
 release was `0.53.0+2026-09-17.02-16.gfc26ce17+005`.
 
-### Our changes since `+005`
+### 白い熊 Termux API
 
 - **Rebased onto the ten new upstream commits** (below), which carry upstream's releases `v0.54.0`
   and `v0.54.1`. All seven fork commits replayed without a conflict; upstream added no user-visible
@@ -26,7 +41,7 @@ release was `0.53.0+2026-09-17.02-16.gfc26ce17+005`.
 - No change to the 白い熊 Termux API UI page, Export / Import, the automation contract, the icon or
   the `termux-shared` dependency (`0.118.0-sk1`).
 
-### Upstream since `fc26ce17`
+### Upstream Termux:API `fc26ce17`..`7d907a41`
 
 - **Long extras over the socket** — `SocketListener` now accepts `--el`. Without it every command
   from a current `termux-api` package was refused with
@@ -45,7 +60,7 @@ release was `0.53.0+2026-09-17.02-16.gfc26ce17+005`.
 - **CI only** — JDK 17 for the GitHub Actions builds, strict workflow permissions, no inline
   `github` context in shell code, `actions/checkout@v7` and `actions/upload-artifact@v7`.
 
-## 白い熊 Termux API 0.53.0+2026-09-17.02-16.gfc26ce17+005 — 2026-11-29
+## 0.53.0+2026-09-17.02-16.gfc26ce17+005 — 2026-11-29
 
 **Upstream base:** [`termux/termux-api`](https://github.com/termux/termux-api) branch `master` at
 [`fc26ce17`](https://github.com/termux/termux-api/commit/fc26ce1) (2026-09-17 02:16 UTC), i.e.
@@ -53,7 +68,7 @@ upstream `0.53.0` (versionCode 1002) plus every `master` commit up to that one. 
 `10020005`. The previous release was `0.53.0+2026-09-06.10-33.g44dff893+003`; build `+004` was not
 published, so its change is listed here.
 
-### Our changes since `+003`
+### 白い熊 Termux API
 
 - **The fork now builds against its own `termux-shared`** (since build `+004`):
   `com.termux:termux-shared:0.118.0-sk1` from `mavenLocal()`, published by the sister repo
@@ -73,7 +88,7 @@ published, so its change is listed here.
 - `BUILD_NUMBER` kept counting across the sync (upstream's `versionCode` did not move), so this
   build upgrades `+003` / `+004` in place.
 
-### Upstream since `44dff893`
+### Upstream Termux:API `44dff893`..`fc26ce17`
 
 Six commits, 2026-09-16 – 2026-09-17; no release tag, no dependency or build changes, no new
 permissions.
@@ -108,7 +123,7 @@ permissions.
   constants got their missing `_EXTRA` suffix.
 - Manifest: one new non-exported `<service>` for `LocationAPI$LocationService`.
 
-## 白い熊 Termux API 0.53.0+2026-09-06.10-33.g44dff893+003 — 2026-09-13
+## 0.53.0+2026-09-06.10-33.g44dff893+003 — 2026-09-13
 
 **Upstream base:** [`termux/termux-api`](https://github.com/termux/termux-api) branch `master` at
 [`44dff893`](https://github.com/termux/termux-api/commit/44dff8932c23c37531bcc930d8a916f81bf8d43a)
@@ -116,7 +131,9 @@ permissions.
 that one. Fork versionCode `10020003`. First release of the fork — this section lists everything
 built on top of stock.
 
-### Major features
+### 白い熊 Termux API
+
+#### Major features
 
 - **The 白い熊 Termux API UI page** — a black/yellow page of the fork's own (`ShiroikumaUiActivity`
   + `ShiroikumaUiFragment`, `res/xml/preferences_shiroikuma_ui.xml`), titled `白い熊 Termux API UI`,
@@ -136,7 +153,7 @@ built on top of stock.
 - **A reproducible signed release build** (`buildFork`) that pins the upstream commit in the
   version — see *Build pipeline*.
 
-### UI & theming
+#### UI & theming
 
 - House look of the UI page: black `#000000`, yellow `#FFFF00`, dim yellow `#C8C800`, warning red
   `#FF5252` (`res/values/shiroikuma_colors.xml`); theme `Theme.Shiroikuma.Ui`
@@ -162,7 +179,7 @@ built on top of stock.
   `res/values/shiroikuma_strings.xml`, apart from upstream's `strings.xml`, so a rebase never
   touches them.
 
-### Backup & automation
+#### Backup & automation
 
 - **Export engine** (`shiroikuma/backup/ShiroikumaExport.java`): one ZIP named
   `shiroikuma-termux-api_<yyyy-MM-dd_HH-mm-ss>.zip` (family convention — no version, no infix, so
@@ -236,7 +253,7 @@ built on top of stock.
 - New manifest permissions: `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_DATA_SYNC`. The whole
   automation block is additive at the end of `AndroidManifest.xml`; nothing above it is touched.
 
-### Identity & packaging
+#### Identity & packaging
 
 - **App label `白い熊 Termux API`**, host app `白い熊 Termux`: the `TERMUX_API_APP_NAME` /
   `TERMUX_APP_NAME` `<!ENTITY>` pair in `res/values/strings.xml` (every resource string, including
@@ -275,7 +292,7 @@ built on top of stock.
   override; it will be replaced once the dependency points at a `termux-shared` published from the
   fork's own `ShiroiKuma0/shiroikuma-termux`.
 
-### Build pipeline
+#### Build pipeline
 
 - **`app/shiroikuma.gradle`**, applied by the last line of `app/build.gradle` (after upstream's
   inline SemVer check has accepted its own literal): versionName
@@ -309,3 +326,9 @@ built on top of stock.
   `.claude/skills/upstream-new-version/SKILL.md` (upstream sync with the proceed-gated
   upstream-changes table). Fork README with the upstream README kept verbatim beneath it; this
   `CHANGELOG.md`.
+
+### Upstream Termux:API up to `44dff893`
+
+The fork's first base: upstream release `v0.53.0` plus every `master` commit up to `44dff893`
+(2026-09-06); upstream's own history is in its
+[GitHub release notes](https://github.com/termux/termux-api/releases).
