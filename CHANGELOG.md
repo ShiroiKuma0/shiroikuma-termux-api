@@ -8,6 +8,43 @@ release lists everything; later sections are per-release deltas, each with an �
 part distilled from the upstream commits the base moved over. Should upstream ever add a
 `CHANGELOG.md`, the fork's sections stay strictly above their content.
 
+## 白い熊 Termux API 0.54.1+2026-12-07.06-52.g7d907a41+006 — 2026-12-08
+
+**Upstream base:** [`termux/termux-api`](https://github.com/termux/termux-api) branch `master` at
+[`7d907a41`](https://github.com/termux/termux-api/commit/7d907a4) (2026-12-07 06:52 UTC), i.e.
+upstream release `v0.54.1` (versionCode 1004) exactly. Fork versionCode `10040006`. The previous
+release was `0.53.0+2026-09-17.02-16.gfc26ce17+005`.
+
+### Our changes since `+005`
+
+- **Rebased onto the ten new upstream commits** (below), which carry upstream's releases `v0.54.0`
+  and `v0.54.1`. All seven fork commits replayed without a conflict; upstream added no user-visible
+  string, so nothing needed de-branding.
+- The fork versionName follows upstream's new literal: `0.54.1+…`, and the versionCode line moves
+  from `1002····` to `1004····`. `BUILD_NUMBER` kept counting (`+006`), so this build upgrades
+  `+005` in place.
+- No change to the 白い熊 Termux API UI page, Export / Import, the automation contract, the icon or
+  the `termux-shared` dependency (`0.118.0-sk1`).
+
+### Upstream since `fc26ce17`
+
+- **Long extras over the socket** — `SocketListener` now accepts `--el`. Without it every command
+  from a current `termux-api` package was refused with
+  `Unsupported argument type: --el api_server_starttime …`, because that package now sends the API
+  server's start time as a long.
+- **`api_server_starttime` is read as a long** instead of an int in `ResultReturner` — the app-side
+  half of the change above.
+- **`termux-notification-list` no longer crashes** with a `NullPointerException` when the
+  notification listener service is not bound (after the app was killed or updated): the app asks
+  Android to rebind the service and checks every second, for up to 15 seconds, whether it became
+  active.
+- **`termux-job-scheduler` no longer crashes** with a `NullPointerException` when a job is
+  scheduled with `--network none`, or when pending jobs are listed or cancelled.
+- **Releases `v0.54.0` and `v0.54.1`** — `versionCode 1002` → `1004`, `versionName "0.53.0"` →
+  `"0.54.1"`, and the “Latest version” line of upstream's README.
+- **CI only** — JDK 17 for the GitHub Actions builds, strict workflow permissions, no inline
+  `github` context in shell code, `actions/checkout@v7` and `actions/upload-artifact@v7`.
+
 ## 白い熊 Termux API 0.53.0+2026-09-17.02-16.gfc26ce17+005 — 2026-11-29
 
 **Upstream base:** [`termux/termux-api`](https://github.com/termux/termux-api) branch `master` at
