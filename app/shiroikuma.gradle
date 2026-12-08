@@ -32,7 +32,7 @@ def forkVersionCode = forkVersionCodeProperty.toInteger()
 
 // --- upstream-base pin (global git-versioning skill) -----------------------------------------
 // `custom` is rebased onto every upstream commit, so upstream's versionName stands still for
-// months — 0.53.0 was tagged long before the commits we sit on. The pin is what says whether we
+// months between releases. The pin is what says whether we
 // are behind upstream: the merge-base of HEAD and master (the upstream mirror), i.e. the upstream
 // commit our patches sit on. NOT our own HEAD (that is what +NNN already says), and NOT master's
 // tip (which overstates it whenever master has been fast-forwarded but custom not yet rebased).
