@@ -8,6 +8,29 @@ our changes and `### Upstream Termux:API <commit range>` with what upstream brou
 previous release. Only the first release lists everything; later sections are deltas. Between
 releases the top section is `## Unreleased`.
 
+## 0.54.1+2026-12-07.06-52.g7d907a41+008 — 2026-12-10
+
+**Upstream base:** [`termux/termux-api`](https://github.com/termux/termux-api) branch `master` at
+[`7d907a41`](https://github.com/termux/termux-api/commit/7d907a4) (2026-12-07 06:52 UTC), i.e.
+upstream release `v0.54.1` (versionCode 1004) exactly — unchanged since the previous release.
+Fork versionCode `10040008`. The previous release was `0.54.1+2026-12-07.06-52.g7d907a41+007`.
+
+### 白い熊 Termux API
+
+- **Built against `termux-shared` `0.118.0-sk2`** (was `0.118.0-sk1`), together with
+  `terminal-view` and `terminal-emulator` `0.118.0-sk2` — the fork's own libraries, published
+  by [白い熊 Termux](https://github.com/ShiroiKuma0/shiroikuma-termux) after its sync onto
+  `termux-app` master `5dbc6ec2`. `termux-shared` and `terminal-view` carry no source change; the
+  four upstream fixes are all in `terminal-emulator` (delayed output after long use, stray
+  whitespace in copied text, PrtScr left to the system, the OSC length-limit fix), which this app
+  does not use to draw anything.
+- No other change to the app: the UI page, Export / Import, the automation contract and the icon
+  are as in `+007`.
+
+### Upstream Termux:API `7d907a41`..`7d907a41`
+
+No upstream change: the base is the same commit as in `+007`.
+
 ## 0.54.1+2026-12-07.06-52.g7d907a41+007 — 2026-12-08
 
 **Upstream base:** [`termux/termux-api`](https://github.com/termux/termux-api) branch `master` at
